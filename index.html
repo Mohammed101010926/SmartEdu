@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>SmartEdu — Smart College URL System</title>
+  <meta name="description" content="Jain Institute of Technology student portal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+
+  <div class="app">
+
+    <!-- ═══ TOP NAV ═══ -->
+    <nav class="topnav" role="navigation" aria-label="Main navigation">
+
+      <!-- Hamburger — always visible -->
+      <button class="sb-toggle" id="SB-BTN"
+              onclick="toggleSidebar()"
+              aria-label="Toggle sidebar"
+              aria-expanded="false"
+              aria-controls="SB">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <!-- Logo -->
+      <div class="nav-logo" role="img" aria-label="SmartEdu">SMART<span>EDU</span></div>
+
+      <!-- Divider — hidden on mobile via CSS -->
+      <div class="nav-divider" aria-hidden="true"></div>
+
+      <!-- URL / Search bar — flex:1, always present -->
+      <div class="url-wrap" role="search">
+        <span class="url-lock" aria-hidden="true">●</span>
+        <input class="url-inp" id="U"
+               type="text"
+               value="jit.edu.in/4JD23IS001"
+               placeholder="USN or student name…"
+               aria-label="Search student by USN or name"
+               autocomplete="off" spellcheck="false"
+               onkeydown="if(event.key==='Enter'){_dropClose();go();}"/>
+        <!-- Hidden on mobile, Enter key works instead -->
+        <button class="url-go" onclick="_dropClose();go();" aria-label="Navigate">GO ↵</button>
+      </div>
+
+      <!-- Role tabs — hidden on mobile (use sidebar) -->
+      <div class="role-tabs" role="tablist" aria-label="Switch role">
+        <button class="rtab on" id="rstudent" role="tab" aria-selected="true"  onclick="setRole('student')">Student</button>
+        <button class="rtab"    id="rfaculty" role="tab" aria-selected="false" onclick="setRole('faculty')">Faculty</button>
+        <button class="rtab"    id="radmin"   role="tab" aria-selected="false" onclick="setRole('admin')">Admin</button>
+      </div>
+
+      <!-- Logout — always visible (compact on mobile) -->
+      <button class="nav-logout" onclick="logout()" aria-label="Logout">⏻ Logout</button>
+    </nav>
+
+    <!-- ═══ DESKTOP DEMO STEPS BAR — hidden on mobile ═══ -->
+    <div class="steps-bar" role="toolbar" aria-label="Demo steps">
+      <span class="steps-label" aria-hidden="true">Demo →</span>
+      <button class="step" id="s0"  onclick="runStep(0)">1 · Profile</button>
+      <button class="step" id="s1"  onclick="runStep(1)">2 · Attendance</button>
+      <button class="step" id="s2"  onclick="runStep(2)">3 · Marks</button>
+      <button class="step" id="s3"  onclick="runStep(3)">4 · Fees</button>
+      <button class="step" id="s4"  onclick="runStep(4)">5 · Timetable</button>
+      <button class="step" id="s5"  onclick="runStep(5)">6 · Library</button>
+      <button class="step" id="s6"  onclick="runStep(6)">7 · Alerts</button>
+      <button class="step" id="s7"  onclick="runStep(7)">8 · Faculty</button>
+      <button class="step" id="s8"  onclick="runStep(8)">9 · Mark Att.</button>
+      <button class="step" id="s9"  onclick="runStep(9)">10 · Admin</button>
+      <button class="step" id="s10" onclick="runStep(10)">11 · Risk</button>
+    </div>
+
+    <!-- ═══ MOBILE DEMO STRIP — shown only ≤640px ═══ -->
+    <div class="mob-steps" id="MOB-STEPS" role="toolbar" aria-label="Quick demo">
+      <button onclick="runStep(0)">👤 Profile</button>
+      <button onclick="runStep(1)">📊 Attend</button>
+      <button onclick="runStep(2)">📝 Marks</button>
+      <button onclick="runStep(3)">💰 Fees</button>
+      <button onclick="runStep(4)">📅 TT</button>
+      <button onclick="runStep(5)">📚 Lib</button>
+      <button onclick="runStep(6)">🔔 Alerts</button>
+      <button onclick="runStep(7)">👩‍🏫 Faculty</button>
+      <button onclick="runStep(9)">🏫 Admin</button>
+      <button onclick="runStep(10)">⚠ Risk</button>
+    </div>
+
+    <!-- ═══ BODY ═══ -->
+    <div class="body">
+      <aside class="sidebar collapsed" id="SB"
+             role="complementary"
+             aria-label="Sidebar navigation"></aside>
+      <main class="main" id="M"
+            role="main"
+            aria-label="Page content"></main>
+    </div>
+
+    <!-- ═══ STATUS MARQUEE ═══ -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-inner" id="MQ"></div>
+    </div>
+
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/pages/hero.js"></script>
+  <script src="js/pages/profile.js"></script>
+  <script src="js/pages/student_pages.js"></script>
+  <script src="js/pages/admin_faculty_dept.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

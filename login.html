@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu — Student Portal Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       SMARTEDU LOGIN PAGE — Matching Existing Theme
+       ============================================ */
+    
+    :root {
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --navy: #1e2d5a;
+      --navy-mid: #243669;
+      --navy-light: #2e4080;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --bg: #f1f5f9;
+      --bg-white: #ffffff;
+      --text: #0f172a;
+      --text2: #475569;
+      --text3: #94a3b8;
+      --border: #e2e8f0;
+      --border2: #cbd5e1;
+      --r: 8px;
+      --r2: 12px;
+      --r3: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.04);
+      --shadow-blue: 0 4px 14px rgba(37,99,235,0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background — matching the SmartEdu style */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(circle, rgba(37,99,235,0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-orb1 {
+      top: -20%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: #2563eb;
+      animation: floatOrb 25s ease-in-out infinite;
+    }
+
+    .bg-orb2 {
+      bottom: -20%;
+      right: -10%;
+      width: 450px;
+      height: 450px;
+      background: #7c3aed;
+      animation: floatOrb 30s ease-in-out infinite reverse;
+    }
+
+    .bg-orb3 {
+      top: 40%;
+      left: 40%;
+      width: 300px;
+      height: 300px;
+      background: #16a34a;
+      animation: floatOrb 20s ease-in-out infinite;
+      opacity: 0.15;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.98); }
+    }
+
+    /* Main Container */
+    .login-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1100px;
+      margin: 2rem;
+      display: flex;
+      background: var(--bg-white);
+      border-radius: var(--r3);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Left Panel — Hero Section */
+    .login-hero {
+      flex: 1;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-hero::before {
+      content: '🎓';
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      font-size: 200px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .login-hero::after {
+      content: '📚';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      font-size: 160px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+    }
+
+    .brand-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text p {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      color: #60a5fa;
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #60a5fa;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      width: fit-content;
+      margin-top: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .demo-badge span {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Right Panel — Login Form */
+    .login-form-panel {
+      flex: 0.9;
+      padding: 2.5rem;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      color: var(--text2);
+      font-size: 0.85rem;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text2);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      font-size: 1rem;
+      color: var(--text3);
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r2);
+      font-size: 0.9rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      transition: all 0.2s;
+      outline: none;
+      color: var(--text);
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--blue);
+      background: var(--bg-white);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .input-wrapper input::placeholder {
+      color: var(--text3);
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: var(--text2);
+    }
+
+    .checkbox-label input {
+      width: 1rem;
+      height: 1rem;
+      cursor: pointer;
+      accent-color: var(--blue);
+    }
+
+    .forgot-link {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: var(--blue-hover);
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, var(--blue), var(--blue-hover));
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      border-radius: var(--r2);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-blue);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      color: var(--text3);
+      font-size: 0.75rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .divider span {
+      margin: 0 1rem;
+    }
+
+    .social-login {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      background: var(--bg);
+      border-color: var(--blue-border);
+      transform: translateY(-2px);
+    }
+
+    .role-selector {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .role-selector p {
+      font-size: 0.7rem;
+      color: var(--text3);
+      margin-bottom: 0.5rem;
+    }
+
+    .role-buttons {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .role-btn {
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      transition: all 0.2s;
+    }
+
+    .role-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+    }
+
+    .demo-card {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--blue-light);
+      border-radius: var(--r2);
+      border: 1px solid var(--blue-border);
+      text-align: center;
+    }
+
+    .demo-card p {
+      font-size: 0.7rem;
+      color: var(--text2);
+      margin-bottom: 0.5rem;
+    }
+
+    .demo-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    .demo-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--navy);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 1000;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: var(--red);
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .loading-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .loader {
+      text-align: center;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(37,99,235,0.2);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader p {
+      color: var(--text3);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .login-container {
+        flex-direction: column;
+        margin: 1rem;
+        max-width: 450px;
+      }
+      
+      .login-hero {
+        padding: 1.5rem;
+      }
+      
+      .hero-title {
+        font-size: 1.5rem;
+      }
+      
+      .login-form-panel {
+        padding: 1.5rem;
+      }
+      
+      .stats {
+        gap: 1rem;
+      }
+      
+      .stat-number {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .toast {
+        white-space: normal;
+        text-align: center;
+        max-width: 90%;
+      }
+      
+      .social-btn {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated Background — Matching SmartEdu -->
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb1"></div>
+<div class="bg-orb bg-orb2"></div>
+<div class="bg-orb bg-orb3"></div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader">
+    <div class="spinner"></div>
+    <p>Redirecting to SmartEdu Portal...</p>
+  </div>
+</div>
+
+<div class="login-container">
+  <!-- Left Panel -->
+  <div class="login-hero">
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-text">
+        <h1>SmartEdu</h1>
+        <p>SMART COLLEGE URL SYSTEM</p>
+      </div>
+    </div>
+    
+    <div class="hero-title">
+      One <span>Smart Link</span><br>
+      for Every College Resource
+    </div>
+    
+    <div class="hero-desc">
+      Access notes, attendance, results, and more through short, smart URLs. 
+      The complete student information system at your fingertips.
+    </div>
+    
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-number">64+</span>
+        <span class="stat-label">Students</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Departments</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">98%</span>
+        <span class="stat-label">Satisfaction</span>
+      </div>
+    </div>
+    
+    <div class="demo-badge">
+      <span>🚀</span>
+      <span>Jain Institute of Technology · AY 2023-27</span>
+    </div>
+  </div>
+  
+  <!-- Right Panel — Login Form -->
+  <div class="login-form-panel">
+    <div class="form-header">
+      <h2>Welcome Back!</h2>
+      <p>Sign in to your academic portal</p>
+    </div>
+    
+    <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+      <div class="input-group">
+        <label>USN / Email</label>
+        <div class="input-wrapper">
+          <span class="input-icon">📧</span>
+          <input type="text" id="username" placeholder="4JD23IS001 or student@jit.edu.in" value="4JD23IS001">
+        </div>
+      </div>
+      
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" placeholder="••••••••" value="student123">
+        </div>
+      </div>
+      
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="rememberMe"> Remember me
+        </label>
+        <a class="forgot-link" onclick="showForgotMessage()">Forgot password?</a>
+      </div>
+      
+      <button type="submit" class="login-btn">
+        <span>🔑</span> Access Dashboard
+      </button>
+    </form>
+    
+    <div class="divider">
+      <span>OR</span>
+    </div>
+    
+    <div class="social-login">
+      <button class="social-btn" onclick="socialLogin('google')">
+        <span>G</span> Google
+      </button>
+      <button class="social-btn" onclick="socialLogin('microsoft')">
+        <span>📘</span> Microsoft
+      </button>
+    </div>
+    
+    <div class="role-selector">
+      <p>Login as different role</p>
+      <div class="role-buttons">
+        <button class="role-btn active" onclick="setDemoRole('student')">Student</button>
+        <button class="role-btn" onclick="setDemoRole('faculty')">Faculty</button>
+        <button class="role-btn" onclick="setDemoRole('admin')">Admin</button>
+      </div>
+    </div>
+    
+    <div class="demo-card">
+      <p>✨ Demo Access — Click to auto-fill</p>
+      <button class="demo-btn" onclick="fillDemoCredentials()">
+        🎓 Student: 4JD23IS001 / student123
+      </button>
+      <button class="demo-btn" style="margin-left: 8px;" onclick="fillFacultyDemo()">
+        👨‍🏫 Faculty: F1001 / faculty123
+      </button>
+      <button class="demo-btn" style="margin-left: 8px;" onclick="fillAdminDemo()">
+        🛡️ Admin: admin@jit.edu.in / admin123
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let currentRole = 'student';
+  
+  // Demo credentials mapping
+  const demoCredentials = {
+    student: { username: '4JD23IS001', password: 'student123', route: '4JD23IS001' },
+    faculty: { username: 'F1001', password: 'faculty123', route: 'faculty/F1001' },
+    admin: { username: 'admin@jit.edu.in', password: 'admin123', route: 'admin/dashboard' }
+  };
+  
+  // Toast function
+  let toastTimer;
+  function showToast(message, isError = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = 'toast show' + (isError ? ' error' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+  
+  // Loading overlay
+  function showLoading() {
+    document.getElementById('loadingOverlay').classList.add('active');
+  }
+  
+  function hideLoading() {
+    document.getElementById('loadingOverlay').classList.remove('active');
+  }
+  
+  // Set demo role (just updates UI, doesn't fill)
+  function setDemoRole(role) {
+    currentRole = role;
+    document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    showToast(`✨ Switched to ${role.charAt(0).toUpperCase() + role.slice(1)} role. Click demo button to fill credentials.`);
+  }
+  
+  // Fill student demo
+  function fillDemoCredentials() {
+    document.getElementById('username').value = demoCredentials.student.username;
+    document.getElementById('password').value = demoCredentials.student.password;
+    currentRole = 'student';
+    document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector('.role-btn:first-child').classList.add('active');
+    showToast('✅ Student credentials filled! Click "Access Dashboard" to continue.');
+  }
+  
+  // Fill faculty demo
+  function fillFacultyDemo() {
+    document.getElementById('username').value = demoCredentials.faculty.username;
+    document.getElementById('password').value = demoCredentials.faculty.password;
+    currentRole = 'faculty';
+    document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.role-btn')[1].classList.add('active');
+    showToast('✅ Faculty credentials filled! Click "Access Dashboard" to continue.');
+  }
+  
+  // Fill admin demo
+  function fillAdminDemo() {
+    document.getElementById('username').value = demoCredentials.admin.username;
+    document.getElementById('password').value = demoCredentials.admin.password;
+    currentRole = 'admin';
+    document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.role-btn')[2].classList.add('active');
+    showToast('✅ Admin credentials filled! Click "Access Dashboard" to continue.');
+  }
+  
+  // Forgot password
+  function showForgotMessage() {
+    showToast('📧 Password reset link sent to your registered email!');
+  }
+  
+  // Social login
+  function socialLogin(provider) {
+    showToast(`🔐 ${provider.charAt(0).toUpperCase() + provider.slice(1)} login coming soon! Use demo login.`);
+  }
+  
+  // Set login session
+  function setLoginSession(rememberMe, username, role) {
+    const sessionData = {
+      logged_in: true,
+      username: username,
+      role: role,
+      login_time: new Date().toISOString()
+    };
+    
+    if (rememberMe) {
+      localStorage.setItem('smartedu_session', JSON.stringify(sessionData));
+    }
+    sessionStorage.setItem('smartedu_session', JSON.stringify(sessionData));
+  }
+  
+  // Redirect to dashboard based on role
+  function redirectToDashboard(role, username) {
+    showLoading();
+    
+    // Determine redirect path
+    let redirectPath = '';
+    if (role === 'student') {
+      redirectPath = username;
+    } else if (role === 'faculty') {
+      redirectPath = 'faculty/F1001';
+    } else {
+      redirectPath = 'admin/dashboard';
+    }
+    
+    // Simulate loading and redirect
+    setTimeout(() => {
+      // Redirect to index.html with the route hash or query param
+      // Since the main app uses URL bar value, we'll redirect to index.html with a hash
+      window.location.href = `index.html#${redirectPath}`;
+    }, 800);
+  }
+  
+  // Main login handler
+  function handleLogin(event) {
+    event.preventDefault();
+    
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const rememberMe = document.getElementById('rememberMe').checked;
+    
+    if (!username) {
+      showToast('❌ Please enter your USN or Email', true);
+      return;
+    }
+    
+    if (!password) {
+      showToast('❌ Please enter your password', true);
+      return;
+    }
+    
+    // Determine role based on username format and credentials
+    let detectedRole = currentRole;
+    let isValid = false;
+    
+    // Student validation: USN format 4JD23IS### or email ending with @jit.edu.in
+    const usnPattern = /^4JD23(IS|ME|CV)\d{3}$/i;
+    const emailPattern = /@jit\.edu\.in$/i;
+    
+    if (usnPattern.test(username) && password === 'student123') {
+      detectedRole = 'student';
+      isValid = true;
+    } 
+    else if (username === 'F1001' && password === 'faculty123') {
+      detectedRole = 'faculty';
+      isValid = true;
+    }
+    else if ((username === 'admin@jit.edu.in' || username === 'admin') && password === 'admin123') {
+      detectedRole = 'admin';
+      isValid = true;
+    }
+    // Fallback: check against demo credentials by current role
+    else if (demoCredentials[currentRole] && 
+             username === demoCredentials[currentRole].username && 
+             password === demoCredentials[currentRole].password) {
+      isValid = true;
+    }
+    
+    if (isValid) {
+      setLoginSession(rememberMe, username, detectedRole);
+      showToast(`✅ Welcome! Redirecting to ${detectedRole} dashboard...`);
+      redirectToDashboard(detectedRole, username);
+    } else {
+      showToast('❌ Invalid credentials! Use demo credentials shown below.', true);
+    }
+  }
+  
+  // Enter key support
+  document.getElementById('password').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      handleLogin(e);
+    }
+  });
+  
+  // Check for existing session on load
+  function checkExistingSession() {
+    const session = sessionStorage.getItem('smartedu_session') || localStorage.getItem('smartedu_session');
+    if (session) {
+      try {
+        const data = JSON.parse(session);
+        if (data.logged_in === true) {
+          // Auto redirect
+          window.location.href = 'index.html';
+        }
+      } catch(e) {}
+    }
+  }
+  
+  // Run on load
+  checkExistingSession();
+</script>
+</body>
+</html>

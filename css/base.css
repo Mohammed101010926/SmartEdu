@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════════
+   SMARTEDU — base.css  (Light Theme)
+   ═══════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13.5px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+
+/* Background — clean light with subtle pattern */
+.bg-grid {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(circle, rgba(37,99,235,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.bg-scan { display: none; }
+.bg-orb  { display: none; }
+
+/* Page background gradient */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(37,99,235,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(124,58,237,0.04) 0%, transparent 60%);
+}
+
+/* Utilities */
+code {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  padding: 1px 7px;
+  border-radius: 5px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.sep { height: 1px; background: var(--border); margin: 14px 0; }
+.fw  { font-weight: 600; }
+.tag {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; background: var(--blue-light);
+  color: var(--blue); border: 1px solid var(--blue-border);
+  margin: 2px; font-weight: 500;
+  transition: all .18s;
+}
+.tag:hover { background: var(--blue); color: #fff; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
